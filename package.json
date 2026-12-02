@@ -1,0 +1,14 @@
+{
+  "name": "cap-token-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HTTP service that solves cap.rainyun.cn challenges and returns a cap_token",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}

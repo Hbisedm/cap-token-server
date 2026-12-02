@@ -1,0 +1,28 @@
+services:
+  cap-token:
+    build: .
+    restart: unless-stopped
+    ports:
+      # 内网部署建议绑定到内网网卡：BIND_IP=192.168.1.10
+      - "${BIND_IP:-0.0.0.0}:${PORT:-8787}:8787"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+      BROWSER_CHANNEL: chromium
+      # CAP_BASE: https://cap.rainyun.cn
+      # SITEKEY: d70bd4ba88
+      # HARNESS_ORIGIN: https://www.rainyun.com
+      # WORKER_COUNT: 8
+    shm_size: "1gb"
+    security_opt:
+      - seccomp=unconfined
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

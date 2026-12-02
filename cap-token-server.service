@@ -1,0 +1,22 @@
+[Unit]
+Description=Cap token solving service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cap
+Group=cap
+WorkingDirectory=/opt/cap_server
+ExecStart=/usr/bin/node server.js
+Environment=NODE_ENV=production
+Environment=HOST=0.0.0.0
+Environment=PORT=8787
+Environment=BROWSER_CHANNEL=chrome
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
